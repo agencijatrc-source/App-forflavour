@@ -1,0 +1,335 @@
+import { motion } from "framer-motion";
+import { Header } from "@/components/Header";
+import { HeroSection } from "@/components/HeroSection";
+import { StoryCard } from "@/components/StoryCard";
+import { DishRatingCard } from "@/components/DishRatingCard";
+import { TasteDNACard } from "@/components/TasteDNACard";
+import { StreakCard } from "@/components/StreakCard";
+import { QuickPoll } from "@/components/QuickPoll";
+import { SubscriptionTiers } from "@/components/SubscriptionTiers";
+import { ArrowRight, Sparkles, Trophy, TrendingUp, Flame } from "lucide-react";
+
+// Import story images - PREVERI, ČE TE POTI OBSTAJAJO!
+// Če ne, ustvari placeholder slike ali odstrani te importe
+import storyPoke from "@/assets/story-poke.jpg";
+import storyPizza from "@/assets/story-pizza.jpg";
+import storyCroissant from "@/assets/story-croissant.jpg";
+import storySushi from "@/assets/story-sushi.jpg";
+import storyDessert from "@/assets/story-dessert.jpg";
+
+const stories = [
+  {
+    image: storyPoke,
+    restaurantName: "Ocean Harvest",
+    dishName: "Signature Salmon Poke",
+    rating: 4.8,
+    location: "Venice, CA",
+    isNew: true,
+  },
+  {
+    image: storyPizza,
+    restaurantName: "Nonna's Fire",
+    dishName: "Margherita DOC",
+    rating: 4.9,
+    location: "Brooklyn, NY",
+  },
+  {
+    image: storyCroissant,
+    restaurantName: "Le Petit Four",
+    dishName: "Butter Croissant",
+    rating: 4.7,
+    location: "Paris, FR",
+    isNew: true,
+  },
+  {
+    image: storySushi,
+    restaurantName: "Omakase Zen",
+    dishName: "Chef's Selection",
+    rating: 5.0,
+    location: "Tokyo, JP",
+  },
+  {
+    image: storyDessert,
+    restaurantName: "Sweet Surrender",
+    dishName: "Lava Cake Dream",
+    rating: 4.6,
+    location: "London, UK",
+  },
+];
+
+const trendingDishes = [
+  {
+    image: storyPoke,
+    dishName: "Truffle Wagyu Burger",
+    restaurant: "Gourmet Grind",
+    rating: 4.9,
+    reviews: 1243,
+    tags: ["Trending", "Umami", "Premium"],
+    isTrending: true,
+  },
+  {
+    image: storyPizza,
+    dishName: "Neapolitan Margherita",
+    restaurant: "Nonna's Fire",
+    rating: 4.8,
+    reviews: 892,
+    tags: ["Classic", "Wood-Fired", "Authentic"],
+  },
+  {
+    image: storySushi,
+    dishName: "Omakase Experience",
+    restaurant: "Sushi Nakazawa",
+    rating: 5.0,
+    reviews: 567,
+    tags: ["Premium", "Fresh", "Chef's Choice"],
+    isTrending: true,
+  },
+];
+
+const HomePage = () => {
+  return (
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      <Header />
+
+      <main>
+        {/* Hero Section */}
+        <HeroSection />
+
+        {/* Stories Section */}
+        <section className="py-16 relative">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="text-3xl font-bold text-foreground mb-2"
+                >
+                  Today&apos;s Stories
+                </motion.h2>
+                <p className="text-muted-foreground">Swipe through what&apos;s hot right now</p>
+              </div>
+              <motion.button
+                whileHover={{ x: 4 }}
+                className="text-primary font-medium flex items-center gap-1"
+              >
+                View all <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </div>
+
+            {/* Stories Carousel */}
+            <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide -mx-4 px-4">
+              {stories.map((story, index) => (
+                <motion.div
+                  key={story.restaurantName + index}
+                  initial={{ opacity: 0, x: 40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="min-w-[300px] md:min-w-[350px]"
+                >
+                  <StoryCard {...story} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Main Content Grid */}
+        <section className="py-16 relative">
+          {/* Background Blobs */}
+          <div className="absolute top-20 right-0 w-72 h-72 bg-accent/20 rounded-[40%] blur-3xl" />
+
+          <div className="container mx-auto px-4">
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Left Column - Trending Dishes */}
+              <div className="lg:col-span-2 space-y-6">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-foreground">Trending Dishes</h2>
+                      <p className="text-sm text-muted-foreground">Hot picks from the community</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {trendingDishes.map((dish, index) => (
+                    <DishRatingCard key={dish.dishName + index} {...dish} />
+                  ))}
+                </div>
+
+                {/* Quick Poll */}
+                <div className="mt-8">
+                  <QuickPoll />
+                </div>
+              </div>
+
+              {/* Right Column - Gamification */}
+              <div className="space-y-6">
+                <TasteDNACard />
+                <StreakCard
+                  currentStreak={7}
+                  longestStreak={14}
+                  weeklyProgress={[true, true, true, true, true, true, false]}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-20 relative">
+          <div className="absolute inset-0 bg-gradient-radial from-primary/10 to-transparent opacity-50" />
+          <div className="container mx-auto px-4 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 backdrop-blur-sm border mb-4">
+                <Sparkles className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">Why Flavor?</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                Not Just Restaurants.
+                <br />
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  Individual Dishes.
+                </span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Finally rate what matters — the actual food. Build your taste profile, discover your flavor DNA, and never have a mediocre meal again.
+              </p>
+            </motion.div>
+
+            {/* Features Grid */}
+            <div className="grid md:grid-cols-3 gap-6 mb-16">
+              {[
+                {
+                  icon: <Sparkles className="w-7 h-7" />,
+                  title: "AI Taste Matching",
+                  description: "Our algorithm learns your palate and suggests dishes you'll actually love.",
+                },
+                {
+                  icon: <Trophy className="w-7 h-7" />,
+                  title: "Gamified Discovery",
+                  description: "Earn streaks, unlock badges, complete challenges. Make every meal count.",
+                },
+                {
+                  icon: <Flame className="w-7 h-7" />,
+                  title: "Community Driven",
+                  description: "Real reviews from real foodies. Polls, quizzes, and flavor debates.",
+                },
+              ].map((feature, index) => (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-background/50 backdrop-blur-sm border rounded-3xl p-6 text-center group hover:bg-accent/5 transition-colors"
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center mx-auto mb-4 text-white group-hover:scale-110 transition-transform">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Subscription Section */}
+        <section className="py-20 relative">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                Choose Your <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Flavor</span>
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                From casual explorer to culinary connoisseur — there&apos;s a plan for every palate.
+              </p>
+            </motion.div>
+
+            <SubscriptionTiers />
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 relative">
+          <div className="absolute inset-0 bg-gradient-radial from-primary/20 to-transparent" />
+          <div className="container mx-auto px-4 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="bg-background/50 backdrop-blur-sm border rounded-4xl p-8 md:p-12 text-center max-w-3xl mx-auto"
+            >
+              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-6">
+                <Flame className="w-10 h-10 text-white" />
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Ready to Discover Your Taste?
+              </h2>
+              <p className="text-muted-foreground mb-8 max-w-md mx-auto">
+                Join 50,000+ food lovers who&apos;ve unlocked their flavor DNA. Start your journey today.
+              </p>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="h-14 px-10 rounded-2xl bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg inline-flex items-center gap-2 hover:shadow-lg transition-shadow"
+              >
+                Get Started Free
+                <ArrowRight className="w-5 h-5" />
+              </motion.button>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-12 border-t border-border">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                  <Flame className="w-4 h-4 text-white" />
+                </div>
+                <span className="font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  FLAVOR
+                </span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                © 2025 Flavor. Taste the world, your way.
+              </p>
+              <div className="flex gap-6">
+                {["Privacy", "Terms", "Support"].map((link) => (
+                  <a
+                    key={link}
+                    href="#"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {link}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+};
+
+export default HomePage;
